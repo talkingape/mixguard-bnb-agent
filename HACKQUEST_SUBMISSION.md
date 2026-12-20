@@ -37,7 +37,7 @@ MixGuard BNB Agent embeds `@nymproject/mix-fetch@3.1.2` (`smolmix-wasm` + `smolt
 - **App Website**: `https://talkingape.github.io/mixguard-bnb-agent/`
 - **GitHub Release `v0.1.0` (with Demo Video MP4)**: `https://github.com/talkingape/mixguard-bnb-agent/releases/tag/v0.1.0`
 - **Demo Video Asset Download (`1:54`, 1080p H.264/AAC)**: `https://github.com/talkingape/mixguard-bnb-agent/releases/download/v0.1.0/mixguard-bnb-agent-demo.mp4`
-- **Video Pitch (Public YouTube/Loom URL)**: `[PUBLIC_VIDEO_URL]` *(upload `mixguard-bnb-agent-demo.mp4` to YouTube/Loom)*
+- **Video Pitch (Public YouTube URL, `1:54`, 1080p)**: `https://youtu.be/DzTxWMDoBNI`
 - **X Post Introducing the Product**: `[PUBLISHED_X_POST_URL]` *(publish finalized post in Section 4 below)*
 
 ---
