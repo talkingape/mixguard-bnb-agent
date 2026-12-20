@@ -32,12 +32,13 @@ MixGuard BNB Agent embeds `@nymproject/mix-fetch@3.1.2` (`smolmix-wasm` + `smolt
    - One command (`npm run report:live`) proves Source-IP divergence via `api.ipify.org`, benchmarks 4 real BNB flows (Clearnet vs Real Nym Mixnet P50/P95/P99), injects 5 active bypass attacks, confirms `0` direct OS socket leaks, and writes `routing-report.json`, `routing-report.md`, and `docs/report-data.js`.
    - The static web console enforces `Content-Security-Policy: connect-src 'none'` with zero third-party CDNs or trackers.
 
-### Required Four Links Checklist
+### Required Four Links Checklist (Copy-Ready)
 - **Project Codebase**: `https://github.com/talkingape/mixguard-bnb-agent`
 - **App Website**: `https://talkingape.github.io/mixguard-bnb-agent/`
-- **Demo Video Asset (GitHub Release v0.1.0)**: `https://github.com/talkingape/mixguard-bnb-agent/releases/download/v0.1.0/mixguard-bnb-agent-demo.mp4`
-- **Video Pitch (Public YouTube/Loom URL)**: `[UPLOAD_TO_YOUTUBE_OR_LOOM]`
-- **X Post Introducing the Product**: `[PUBLISHED_X_POST_URL]` *(final copy-ready post in Section 4 below)*
+- **GitHub Release `v0.1.0` (with Demo Video MP4)**: `https://github.com/talkingape/mixguard-bnb-agent/releases/tag/v0.1.0`
+- **Demo Video Asset Download (`1:54`, 1080p H.264/AAC)**: `https://github.com/talkingape/mixguard-bnb-agent/releases/download/v0.1.0/mixguard-bnb-agent-demo.mp4`
+- **Video Pitch (Public YouTube/Loom URL)**: `[PUBLIC_VIDEO_URL]` *(upload `mixguard-bnb-agent-demo.mp4` to YouTube/Loom)*
+- **X Post Introducing the Product**: `[PUBLISHED_X_POST_URL]` *(publish finalized post in Section 4 below)*
 
 ---
 
@@ -72,10 +73,11 @@ MixGuard BNB Agent embeds `@nymproject/mix-fetch@3.1.2` (`smolmix-wasm` + `smolt
 
 ---
 
-## 3. Demo Video Storyboard Script (< 2 Minutes, English)
+## 3. Demo Video (`mixguard-bnb-agent-demo.mp4`) — Published in Release `v0.1.0`
 
-**Total Target Runtime**: `1:45` (105 seconds)  
-**Resolution**: 1920x1080, crisp terminal (left) + static Web Console `docs/index.html` (right).
+**Runtime**: `1:54.6` (`114.62s`, strictly `< 2:00`)  
+**Format**: `1920x1080`, 30 fps, `H.264 High (yuv420p, +faststart)` + `AAC 48kHz stereo` English narration  
+**Release Asset**: `https://github.com/talkingape/mixguard-bnb-agent/releases/download/v0.1.0/mixguard-bnb-agent-demo.mp4`
 
 - **0:00 – 0:15 | Hook & Problem**
   - *Visual*: Title card + Architecture diagram in Web Console.

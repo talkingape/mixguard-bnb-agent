@@ -6,6 +6,7 @@ Built for the **BNB Chain Privacy Hackathon — Nym: Network Privacy for Wallets
 
 - **Repository**: [https://github.com/talkingape/mixguard-bnb-agent](https://github.com/talkingape/mixguard-bnb-agent)
 - **Live Privacy Audit Console (GitHub Pages)**: [https://talkingape.github.io/mixguard-bnb-agent/](https://talkingape.github.io/mixguard-bnb-agent/)
+- **Release `v0.1.0` & 1080p Demo Video (`1:54`)**: [https://github.com/talkingape/mixguard-bnb-agent/releases/tag/v0.1.0](https://github.com/talkingape/mixguard-bnb-agent/releases/tag/v0.1.0)
 
 ## Why MixGuard BNB Agent?
 
