@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; font-src 'self';"
+  />
+  <title>MixGuard BNB Agent — Nym Mixnet Privacy Console</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">MG</div>
+      <div>
+        <h1>MixGuard BNB Agent</h1>
+        <p class="subtitle">Fail-Closed Nym 3-Hop Mixnet Privacy Transport &amp; MCP Suite for BNB Smart Chain</p>
+      </div>
+    </div>
+    <div class="header-pills">
+      <span class="pill pill-mode" id="pill-mode">Loading report...</span>
+      <span class="pill pill-verdict" id="pill-verdict">PENDING</span>
+      <span class="pill pill-csp" title="Strict Content-Security-Policy with connect-src 'none' and zero third-party assets">CSP Zero-Leak UI</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Strip -->
+    <section class="kpi-grid" aria-label="Key Verification Metrics">
+      <article class="card kpi-card">
+        <span class="kpi-label">Network-Flow Coverage</span>
+        <strong class="kpi-value accent-green" id="kpi-coverage">—</strong>
+        <span class="kpi-sub" id="kpi-coverage-sub">Application flows routed via Nym mixnet</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Source-IP Proof (Echo)</span>
+        <strong class="kpi-value accent-gold" id="kpi-ip-proof">—</strong>
+        <span class="kpi-sub" id="kpi-ip-sub">Mixnet IPR Exit vs Clearnet Baseline</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">Bypass Attacks Blocked</span>
+        <strong class="kpi-value accent-green" id="kpi-bypass">—</strong>
+        <span class="kpi-sub" id="kpi-socket-sub">Direct OS socket leaks: —</span>
+      </article>
+      <article class="card kpi-card">
+        <span class="kpi-label">BNB Chain Stack Proof</span>
+        <strong class="kpi-value accent-blue" id="kpi-bnb-block">—</strong>
+        <span class="kpi-sub" id="kpi-bnb-sub">EIP-155 + EIP-712 + BEP-20 Verified</span>
+      </article>
+    </section>
+
+    <!-- Architecture & Threat Model -->
+    <section class="card panel">
+      <div class="panel-header">
+        <div>
+          <h2>1. Threat Model &amp; Fail-Closed Mixnet Architecture</h2>
+          <p class="muted">Zero clearnet fallback · End-to-end TLS inside 3-hop Sphinx packets · In-tunnel DoH DNS · Dual-layer Node.js bypass audit</p>
+        </div>
+        <span class="tag" id="tunnel-config-tag">forceTls · Cover Traffic · Poisson Pacing</span>
+      </div>
+
+      <div class="arch-flow" role="img" aria-label="Packet flow from BNB AI Agent through MixGuard, smolmix WASM, 3-hop Nym Mixnet, IPR Exit, to BSC RPC">
+        <div class="arch-node">
+          <div class="node-title">BNB AI Agent / MCP</div>
+          <div class="node-desc">stdio JSON-RPC · viem<br/>EIP-155 &amp; EIP-712 offline signer</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node node-guard">
+          <div class="node-title">MixGuard Policy Layer</div>
+          <div class="node-desc">HTTPS-only · Host Allowlist<br/>No IPv4/IPv6 · Fail-Closed<br/><code>net.client.socket</code> Audit</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node node-nym">
+          <div class="node-title">@nymproject/mix-fetch</div>
+          <div class="node-desc">smolmix-wasm + smoltcp<br/>rustls E2E TLS + DoH DNS</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node node-nym">
+          <div class="node-title">Nym 3-Hop Mixnet</div>
+          <div class="node-desc">Entry GW → L1 → L2 → L3<br/>Sphinx + Cover Traffic</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node node-bnb">
+          <div class="node-title">IPR Exit → BNB Stack</div>
+          <div class="node-desc">BSC Testnet JSON-RPC<br/>WBNB BEP-20 · DeFiLlama</div>
+        </div>
+      </div>
+
+      <div class="threat-grid">
+        <div class="threat-box">
+          <h3>What Stays Hidden</h3>
+          <ul>
+            <li>Operator / Agent IP address from BSC RPC nodes &amp; DeFiLlama APIs</li>
+            <li>Cross-correlation between off-chain price lookups and on-chain BSC queries</li>
+            <li>Local ISP / OS DNS resolver visibility into queried BNB RPC hostnames</li>
+            <li>Accidental clearnet leaks when the Nym tunnel disconnects or a library calls <code>fetch()</code></li>
+          </ul>
+        </div>
+        <div class="threat-box">
+          <h3>What Destinations / Observers Still See (Honest Boundary)</h3>
+          <ul>
+            <li>Local ISP sees TLS/WSS to Nym directory &amp; entry gateway (outer Sphinx hop, not destination)</li>
+            <li>BSC RPC still sees queried wallet addresses, contract addresses, and on-chain tx payloads</li>
+            <li>On-chain address privacy / shielded transfers are explicitly out of scope for the Nym transport track</li>
+            <li>Node.js <code>net.client.socket</code> monitors main-thread TCP/TLS sockets (not worker threads or raw UDP)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Network-Flow Coverage Matrix (30%) -->
+    <section class="card panel">
+      <div class="panel-header">
+        <div>
+          <h2>2. Network-Flow Coverage Matrix &amp; Clearnet Exceptions (30%)</h2>
+          <p class="muted">Every outbound application flow classified as Mixnet vs Clearnet Exception</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Flow ID</th>
+              <th>Business Flow</th>
+              <th>Route</th>
+              <th>Endpoint</th>
+              <th>BNB Chain Stack</th>
+              <th>Privacy Benefit</th>
+            </tr>
+          </thead>
+          <tbody id="coverage-tbody"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-heading">Explicit Clearnet Exceptions</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Exception ID</th>
+              <th>Endpoint</th>
+              <th>Why Required</th>
+              <th>Exposure &amp; Mitigation</th>
+            </tr>
+          </thead>
+          <tbody id="exceptions-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Measured Latency & Source-IP Report (25%) -->
+    <section class="card panel">
+      <div class="panel-header">
+        <div>
+          <h2>3. Measured Source-IP &amp; Latency Comparison (25%)</h2>
+          <p class="muted" id="report-meta-line">Real measured telemetry from automated Routing Report engine</p>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><i class="swatch swatch-clearnet"></i> Direct Clearnet P50</span>
+          <span class="legend-item"><i class="swatch swatch-mixnet"></i> Nym Mixnet P50</span>
+        </div>
+      </div>
+
+      <div class="ip-compare-grid" id="ip-compare-grid"></div>
+      <div class="chart-container" id="latency-chart"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Business Flow</th>
+              <th>Samples</th>
+              <th>Clearnet P50 / P95 / P99</th>
+              <th>Mixnet P50 / P95 / P99</th>
+              <th>Overhead (P50)</th>
+              <th>Live Proof Snapshot</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Interactive Bypass Prevention & Flow Replay Simulator -->
+    <section class="card panel">
+      <div class="panel-header">
+        <div>
+          <h2>4. Bypass Detection Audit &amp; Interactive Replay Simulator</h2>
+          <p class="muted">Click any attack vector or live BNB flow to inspect MixGuard enforcement &amp; real captured payloads</p>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <div class="sim-group">
+          <span class="sim-label">Inject Bypass Attack:</span>
+          <button class="btn btn-danger" data-sim-attack="direct_clearnet_fetch_blocked">Direct fetch() Bypass</button>
+          <button class="btn btn-danger" data-sim-attack="plaintext_http_blocked">Plaintext HTTP Downgrade</button>
+          <button class="btn btn-danger" data-sim-attack="ipv6_literal_blocked">IPv6 Literal Bypass</button>
+          <button class="btn btn-danger" data-sim-attack="unauthorized_host_blocked">Unauthorized Domain</button>
+          <button class="btn btn-danger" data-sim-attack="tunnel_down_fail_closed">Tunnel-Down Fail-Closed</button>
+        </div>
+        <div class="sim-group">
+          <span class="sim-label">Replay Captured BNB Flow:</span>
+          <button class="btn btn-primary" data-sim-flow="bsc_rpc_query">Flow 1: BSC RPC + WBNB</button>
+          <button class="btn btn-primary" data-sim-flow="bsc_private_tx_builder">Flow 2: EIP-155 Private Tx</button>
+          <button class="btn btn-primary" data-sim-flow="agent_contract_intel">Flow 3: Agent Intel</button>
+          <button class="btn btn-primary" data-sim-flow="bnb_defi_oracle_price">Flow 4: DeFiLlama Oracle</button>
+        </div>
+      </div>
+
+      <pre class="console-output" id="sim-output">// Select an attack test or captured BNB Chain flow above to inspect the real audit trace.</pre>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Check ID</th>
+              <th>Attack Vector</th>
+              <th>Reason Code</th>
+              <th>Status</th>
+              <th>Observed Detail</th>
+            </tr>
+          </thead>
+          <tbody id="audit-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Markdown / JSON Raw Report Viewer -->
+    <section class="card panel">
+      <div class="panel-header">
+        <div>
+          <h2>5. Exportable Routing Report Artifact</h2>
+          <p class="muted">Directly synchronized from <code>reports/routing-report.json</code> &amp; <code>reports/routing-report.md</code></p>
+        </div>
+        <div class="tab-buttons">
+          <button class="btn btn-secondary active" id="tab-md">Markdown Report</button>
+          <button class="btn btn-secondary" id="tab-json">Raw JSON</button>
+        </div>
+      </div>
+      <pre class="console-output report-raw" id="raw-report-view"></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>MixGuard BNB Agent · Built for BNB Chain Privacy Hackathon (Nym Track) · Pure static GitHub Pages bundle with zero third-party network calls · <a href="https://github.com/talkingape/mixguard-bnb-agent" target="_blank" rel="noopener noreferrer" style="color: var(--blue); text-decoration: none;">GitHub Repository</a></span>
+  </footer>
+
+  <script src="./report-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

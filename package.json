@@ -1,0 +1,31 @@
+{
+  "name": "mixguard-bnb-agent",
+  "version": "0.1.0",
+  "description": "Fail-closed Nym mixnet privacy transport, MCP agent, and routing audit suite for BNB Smart Chain",
+  "license": "MIT",
+  "homepage": "https://talkingape.github.io/mixguard-bnb-agent/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/talkingape/mixguard-bnb-agent.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "report": "node src/cli.ts report",
+    "report:live": "node src/cli.ts report --live --allow-direct-baseline --samples 3",
+    "demo": "node src/cli.ts demo --live",
+    "mcp": "node src/mcp-server.ts"
+  },
+  "dependencies": {
+    "@nymproject/mix-fetch": "3.1.2",
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
